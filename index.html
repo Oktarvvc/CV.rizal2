@@ -1,0 +1,1064 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CV Rizal Candra Pratama - PKL Application</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
+            min-height: 100vh;
+            padding: 20px;
+            color: #333;
+        }
+
+        .cv-container {
+            max-width: 900px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+            overflow: hidden;
+        }
+
+        /* Header Section */
+        .cv-header {
+            background: linear-gradient(135deg, #1e3a5f 0%, #2d5a87 100%);
+            color: white;
+            padding: 50px 50px 40px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .cv-header::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -20%;
+            width: 400px;
+            height: 400px;
+            background: rgba(255, 255, 255, 0.03);
+            border-radius: 50%;
+        }
+
+        .cv-header::after {
+            content: '';
+            position: absolute;
+            bottom: -30%;
+            left: -10%;
+            width: 300px;
+            height: 300px;
+            background: rgba(255, 255, 255, 0.02);
+            border-radius: 50%;
+        }
+
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            position: relative;
+            z-index: 1;
+        }
+
+        .header-info {
+            flex: 1;
+        }
+
+        .cv-name {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 2.8em;
+            font-weight: 700;
+            margin-bottom: 8px;
+            letter-spacing: -0.5px;
+            line-height: 1.1;
+        }
+
+        .cv-subtitle {
+            font-size: 1.1em;
+            opacity: 0.9;
+            margin-bottom: 25px;
+            font-weight: 400;
+        }
+
+        .contact-info {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 0.9em;
+            opacity: 0.85;
+            transition: opacity 0.3s ease;
+        }
+
+        .contact-item:hover {
+            opacity: 1;
+        }
+
+        .contact-item i {
+            width: 18px;
+            text-align: center;
+        }
+
+        .contact-item a {
+            color: white;
+            text-decoration: none;
+        }
+
+        /* Photo Upload Section */
+        .photo-section {
+            margin-left: 30px;
+        }
+
+        .photo-container {
+            width: 150px;
+            height: 150px;
+            border: 4px solid rgba(255, 255, 255, 0.3);
+            border-radius: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .photo-container:hover {
+            border-color: rgba(255, 255, 255, 0.8);
+            transform: scale(1.05);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+        }
+
+        .profile-photo {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            border-radius: 16px;
+            display: none;
+        }
+
+        .photo-placeholder {
+            color: rgba(255, 255, 255, 0.9);
+            text-align: center;
+            font-size: 11px;
+            line-height: 1.4;
+            padding: 10px;
+        }
+
+        .photo-placeholder i {
+            font-size: 32px;
+            margin-bottom: 8px;
+            display: block;
+            opacity: 0.8;
+        }
+
+        /* Permanent Photo Styling */
+        .photo-container.permanent {
+            border: 4px solid rgba(16, 185, 129, 0.8);
+            box-shadow: 0 0 25px rgba(16, 185, 129, 0.4);
+            cursor: default;
+        }
+
+        .photo-container.permanent:hover {
+            transform: none;
+        }
+
+        .photo-container.permanent .photo-placeholder {
+            color: rgba(255, 255, 255, 0.95);
+        }
+
+        /* Content Section */
+        .cv-content {
+            padding: 40px 50px;
+        }
+
+        .cv-section {
+            margin-bottom: 35px;
+        }
+
+        .section-title {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 1.3em;
+            font-weight: 600;
+            color: #1e3a5f;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .section-title::before {
+            content: '';
+            width: 4px;
+            height: 24px;
+            background: linear-gradient(180deg, #1e3a5f 0%, #2d5a87 100%);
+            border-radius: 2px;
+        }
+
+        .section-title i {
+            color: #2d5a87;
+        }
+
+        .profile-text {
+            line-height: 1.8;
+            color: #555;
+            font-size: 0.95em;
+            padding-left: 16px;
+            border-left: 3px solid rgba(45, 90, 135, 0.2);
+        }
+
+        /* Personal Data Grid */
+        .personal-data {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 15px;
+        }
+
+        .data-item {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 12px 15px;
+            background: #f8fafc;
+            border-radius: 10px;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .data-item:hover {
+            transform: translateX(5px);
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+        }
+
+        .data-icon {
+            width: 40px;
+            height: 40px;
+            background: linear-gradient(135deg, #1e3a5f 0%, #2d5a87 100%);
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.1em;
+            flex-shrink: 0;
+        }
+
+        .data-info {
+            flex: 1;
+        }
+
+        .data-label {
+            font-size: 0.75em;
+            color: #888;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-bottom: 2px;
+        }
+
+        .data-value {
+            font-weight: 500;
+            color: #333;
+            font-size: 0.9em;
+        }
+
+        /* Education Section */
+        .education-item {
+            display: flex;
+            gap: 20px;
+            padding: 20px;
+            background: #f8fafc;
+            border-radius: 12px;
+            margin-bottom: 15px;
+            transition: transform 0.3s ease;
+        }
+
+        .education-item:hover {
+            transform: translateX(8px);
+        }
+
+        .education-icon {
+            width: 50px;
+            height: 50px;
+            background: linear-gradient(135deg, #1e3a5f 0%, #2d5a87 100%);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.3em;
+            flex-shrink: 0;
+        }
+
+        .education-details h4 {
+            font-size: 1.05em;
+            color: #1e3a5f;
+            margin-bottom: 5px;
+            font-weight: 600;
+        }
+
+        .education-details p {
+            font-size: 0.9em;
+            color: #666;
+            margin-bottom: 5px;
+        }
+
+        .education-period {
+            font-size: 0.85em;
+            color: #2d5a87;
+            font-weight: 500;
+        }
+
+        /* Projects Section */
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 20px;
+        }
+
+        .project-card {
+            padding: 25px;
+            background: linear-gradient(135deg, #f8fafc 0%, #f1f5f9 100%);
+            border-radius: 12px;
+            border: 1px solid #e2e8f0;
+            transition: all 0.3s ease;
+        }
+
+        .project-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            border-color: #2d5a87;
+        }
+
+        .project-card h4 {
+            color: #1e3a5f;
+            margin-bottom: 10px;
+            font-size: 1em;
+            font-weight: 600;
+        }
+
+        .project-card p {
+            color: #666;
+            font-size: 0.9em;
+            line-height: 1.6;
+            margin-bottom: 12px;
+        }
+
+        .project-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .tag {
+            padding: 4px 10px;
+            background: rgba(45, 90, 135, 0.1);
+            color: #2d5a87;
+            border-radius: 20px;
+            font-size: 0.75em;
+            font-weight: 500;
+        }
+
+        /* Skills Section */
+        .skills-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 25px;
+        }
+
+        .skills-category h4 {
+            font-size: 1em;
+            color: #1e3a5f;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .skills-category h4 i {
+            color: #2d5a87;
+        }
+
+        .skills-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .skill-item {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 10px 16px;
+            background: #f8fafc;
+            border-radius: 8px;
+            font-size: 0.9em;
+            color: #333;
+            transition: all 0.3s ease;
+        }
+
+        .skill-item:hover {
+            background: #1e3a5f;
+            color: white;
+            transform: translateY(-2px);
+        }
+
+        .skill-item i {
+            color: #2d5a87;
+        }
+
+        .skill-item:hover i {
+            color: white;
+        }
+
+        /* Objective Section */
+        .objective-text {
+            padding: 25px;
+            background: linear-gradient(135deg, #f8fafc 0%, #f1f5f9 100%);
+            border-radius: 12px;
+            border-left: 4px solid #2d5a87;
+            line-height: 1.8;
+            color: #555;
+            font-size: 0.95em;
+        }
+
+        /* Footer */
+        .cv-footer {
+            background: #f8fafc;
+            padding: 20px 50px;
+            text-align: center;
+            border-top: 1px solid #e2e8f0;
+        }
+
+        .footer-text {
+            font-size: 0.85em;
+            color: #888;
+        }
+
+        /* Notification Styles */
+        .cv-notification {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            padding: 15px 25px;
+            border-radius: 12px;
+            color: white;
+            font-weight: 500;
+            font-size: 14px;
+            z-index: 1000;
+            opacity: 0;
+            transform: translateY(-20px);
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);
+            max-width: 350px;
+        }
+
+        .cv-notification-success {
+            background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+        }
+
+        .cv-notification-error {
+            background: linear-gradient(135deg, #ef4444 0%, #dc2626 100%);
+        }
+
+        .cv-notification-warning {
+            background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%);
+        }
+
+        .cv-notification-info {
+            background: linear-gradient(135deg, #6b7280 0%, #4b5563 100%);
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .cv-header {
+                padding: 30px 25px;
+            }
+
+            .header-content {
+                flex-direction: column;
+                align-items: center;
+                text-align: center;
+            }
+
+            .cv-name {
+                font-size: 2em;
+            }
+
+            .contact-info {
+                justify-content: center;
+            }
+
+            .photo-section {
+                margin-left: 0;
+                margin-top: 25px;
+            }
+
+            .photo-container {
+                width: 130px;
+                height: 130px;
+            }
+
+            .cv-content {
+                padding: 30px 25px;
+            }
+
+            .personal-data {
+                grid-template-columns: 1fr;
+            }
+
+            .education-item {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            .projects-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .skills-container {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* Print Styles */
+        @media print {
+            body {
+                background: white;
+                padding: 0;
+            }
+
+            .cv-container {
+                box-shadow: none;
+                max-width: 100%;
+            }
+
+            .photo-container {
+                -webkit-print-color-adjust: exact;
+                print-color-adjust: exact;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="cv-container">
+        <!-- Header Section -->
+        <header class="cv-header">
+            <div class="header-content">
+                <div class="header-info">
+                    <h1 class="cv-name">Rizal Candra Pratama</h1>
+                    <p class="cv-subtitle">Rekayasa Perangkat Lunak | Web Developer (Junior)</p>
+                    
+                    <div class="contact-info">
+                        <div class="contact-item">
+                            <i class="fas fa-map-marker-alt"></i>
+                            <span>Tokolan, Tirtomulyo, Bantul</span>
+                        </div>
+                        <div class="contact-item">
+                            <i class="fas fa-phone"></i>
+                            <span>0822-2719-7466</span>
+                        </div>
+                        <div class="contact-item">
+                            <i class="fas fa-envelope"></i>
+                            <span>rizalcandra@gmail.com</span>
+                        </div>
+                        <div class="contact-item">
+                            <i class="fas fa-user-graduate"></i>
+                            <span>Pelajar</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="photo-section">
+                    <div class="photo-container" id="photo-container">
+                        <img src="" alt="Foto Profil" class="profile-photo" id="profile-photo">
+                        <div class="photo-placeholder" id="photo-placeholder">
+                            <i class="fas fa-camera"></i>
+                            <span>Upload Foto</span>
+                        </div>
+                    </div>
+                    <input type="file" id="photo-input" accept="image/*" style="display: none;">
+                </div>
+            </div>
+        </header>
+
+        <!-- Content Section -->
+        <main class="cv-content">
+            <!-- Profil Singkat -->
+            <section class="cv-section">
+                <h2 class="section-title">
+                    <i class="fas fa-user"></i>
+                    Profil Singkat
+                </h2>
+                <p class="profile-text">
+                    Saya adalah siswa SMK Negeri 2 Sanden jurusan Rekayasa Perangkat Lunak (RPL) dengan minat kuat di bidang pengembangan website. 
+                    memiliki semangat belajar tinggi dan sikap disiplin yang baik. Bersedia mengikuti PKL untuk mengembangkan keterampilan teknis 
+                    di dunia industri IT, serta berkontribusi secara positif dalam setiap projek yang ditangani. Saya selalu bersemangat untuk 
+                    mempelajari teknologi baru dan siap menghadapi tantangan dalam lingkungan kerja profesional.
+                </p>
+            </section>
+
+            <!-- Data Pribadi -->
+            <section class="cv-section">
+                <h2 class="section-title">
+                    <i class="fas fa-id-card"></i>
+                    Data Pribadi
+                </h2>
+                <div class="personal-data">
+                    <div class="data-item">
+                        <div class="data-icon">
+                            <i class="fas fa-calendar"></i>
+                        </div>
+                        <div class="data-info">
+                            <div class="data-label">TTL</div>
+                            <div class="data-value">15 April 2008</div>
+                        </div>
+                    </div>
+                    <div class="data-item">
+                        <div class="data-icon">
+                            <i class="fas fa-map-marker-alt"></i>
+                        </div>
+                        <div class="data-info">
+                            <div class="data-label">Alamat</div>
+                            <div class="data-value">Tokolan, Tirtomulyo, Bantul</div>
+                        </div>
+                    </div>
+                    <div class="data-item">
+                        <div class="data-icon">
+                            <i class="fas fa-phone"></i>
+                        </div>
+                        <div class="data-info">
+                            <div class="data-label">No HP</div>
+                            <div class="data-value">0822-2719-7466</div>
+                        </div>
+                    </div>
+                    <div class="data-item">
+                        <div class="data-icon">
+                            <i class="fas fa-envelope"></i>
+                        </div>
+                        <div class="data-info">
+                            <div class="data-label">Email</div>
+                            <div class="data-value">rizalcandra@gmail.com</div>
+                        </div>
+                    </div>
+                    <div class="data-item">
+                        <div class="data-icon">
+                            <i class="fas fa-graduation-cap"></i>
+                        </div>
+                        <div class="data-info">
+                            <div class="data-label">Jurusan</div>
+                            <div class="data-value">Rekayasa Perangkat Lunak</div>
+                        </div>
+                    </div>
+                    <div class="data-item">
+                        <div class="data-icon">
+                            <i class="fas fa-school"></i>
+                        </div>
+                        <div class="data-info">
+                            <div class="data-label">Sekolah</div>
+                            <div class="data-value">SMK Negeri 2 Sanden</div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Pendidikan -->
+            <section class="cv-section">
+                <h2 class="section-title">
+                    <i class="fas fa-graduation-cap"></i>
+                    Pendidikan
+                </h2>
+                
+                <div class="education-item">
+                    <div class="education-icon">
+                        <i class="fas fa-graduation-cap"></i>
+                    </div>
+                    <div class="education-details">
+                        <h4>SMK Negeri 2 Sanden</h4>
+                        <p>Rekayasa Perangkat Lunak (RPL)</p>
+                        <span class="education-period">2024 – Sekarang</span>
+                    </div>
+                </div>
+
+                <div class="education-item">
+                    <div class="education-icon">
+                        <i class="fas fa-graduation-cap"></i>
+                    </div>
+                    <div class="education-details">
+                        <h4>SMP Negeri 1 Kretek</h4>
+                        <p>Sekolah Menengah Pertama</p>
+                        <span class="education-period">2020 – 2023</span>
+                    </div>
+                </div>
+
+                <div class="education-item">
+                    <div class="education-icon">
+                        <i class="fas fa-graduation-cap"></i>
+                    </div>
+                    <div class="education-details">
+                        <h4>SD Muhammadiyah U</h4>
+                        <p>Sekolah Dasar</p>
+                        <span class="education-period">2012 – 2019</span>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Projek -->
+            <section class="cv-section">
+                <h2 class="section-title">
+                    <i class="fas fa-code"></i>
+                    Projek Pengembangan Website
+                </h2>
+                
+                <div class="projects-grid">
+                    <div class="project-card">
+                        <h4><i class="fas fa-shopping-cart"></i> Website E-Commerce Sederhana</h4>
+                        <p>Membangun website toko online dengan fitur katalog produk, keranjang belanja, dan sistem checkout dasar.</p>
+                        <div class="project-tags">
+                            <span class="tag">HTML</span>
+                            <span class="tag">CSS</span>
+                            <span class="tag">JavaScript</span>
+                            <span class="tag">PHP</span>
+                        </div>
+                    </div>
+
+                    <div class="project-card">
+                        <h4><i class="fas fa-book"></i> Website Tugas Sekolah</h4>
+                        <p>Membuat website responsif untuk tugas sekolah dengan desain modern dan navigasi yang user-friendly.</p>
+                        <div class="project-tags">
+                            <span class="tag">HTML5</span>
+                            <span class="tag">CSS3</span>
+                            <span class="tag">JavaScript</span>
+                        </div>
+                    </div>
+
+                    <div class="project-card">
+                        <h4><i class="fas fa-database"></i> Mini Project CRUD</h4>
+                        <p>Mengembangkan aplikasi berbasis web dengan sistem Create, Read, Update, Delete untuk manajemen data.</p>
+                        <div class="project-tags">
+                            <span class="tag">PHP</span>
+                            <span class="tag">MySQL</span>
+                            <span class="tag">Bootstrap</span>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Keahlian -->
+            <section class="cv-section">
+                <h2 class="section-title">
+                    <i class="fas fa-cogs"></i>
+                    Keahlian
+                </h2>
+                
+                <div class="skills-container">
+                    <div class="skills-category">
+                        <h4><i class="fas fa-code"></i> Keahlian Teknis</h4>
+                        <div class="skills-list">
+                            <div class="skill-item">
+                                <i class="fab fa-html5"></i>
+                                HTML5
+                            </div>
+                            <div class="skill-item">
+                                <i class="fab fa-css3-alt"></i>
+                                CSS3
+                            </div>
+                            <div class="skill-item">
+                                <i class="fab fa-js"></i>
+                                JavaScript Dasar
+                            </div>
+                            <div class="skill-item">
+                                <i class="fab fa-php"></i>
+                                PHP Dasar
+                            </div>
+                            <div class="skill-item">
+                                <i class="fas fa-database"></i>
+                                MySQL
+                            </div>
+                            <div class="skill-item">
+                                <i class="fas fa-code"></i>
+                                Visual Studio Code
+                            </div>
+                    </div>
+
+                    <div class="skills-category">
+                        <h4><i class="fas fa-users"></i> Keahlian Pendukung</h4>
+                        <div class="skills-list">
+                            <div class="skill-item">
+                                <i class="fas fa-comments"></i>
+                                Komunikasi
+                            </div>
+                            <div class="skill-item">
+                                <i class="fas fa-users-cog"></i>
+                                Kerja Tim
+                            </div>
+                            <div class="skill-item">
+                                <i class="fas fa-puzzle-piece"></i>
+                                Problem Solving
+                            </div>
+                            <div class="skill-item">
+                                <i class="fas fa-clock"></i>
+                                Disiplin
+                            </div>
+                            <div class="skill-item">
+                                <i class="fas fa-check-circle"></i>
+                                Tanggung Jawab
+                            </div>
+                    </div>
+            </section>
+
+            <!-- Tujuan PKL -->
+            <section class="cv-section">
+                <h2 class="section-title">
+                    <i class="fas fa-bullseye"></i>
+                    Tujuan PKL
+                </h2>
+                <div class="objective-text">
+                    <p>
+                        Saya mengajukan permohonan PKL dengan tujuan untuk mengembangkan dan mengasah kemampuan teknis di bidang pengembangan website sesuai dengan pembelajaran di sekolah. 
+                        Saya berharap dapat berkontribusi dalam tim kerja, mempelajari proses pengembangan perangkat lunak yang sesungguhnya di industri, serta memahami dinamika kerja profesional di bidang IT. 
+                        Pengalaman ini akan menjadi bekal berharga untuk masa depan saya sebagai seorang Junior Web Developer yang kompeten dan siap menghadapi tantangan di dunia kerja.
+                    </p>
+                </div>
+            </section>
+        </main>
+
+        <!-- Footer -->
+        <footer class="cv-footer">
+            <p class="footer-text">CV ini dibuat untuk keperluan lamaran PKL - Rizal Candra Pratama</p>
+        </footer>
+    </div>
+
+    <script>
+        // CV Photo Upload Functionality - PERMANENT PHOTO MODE
+        document.addEventListener('DOMContentLoaded', function() {
+            const photoContainer = document.getElementById('photo-container');
+            const photoInput = document.getElementById('photo-input');
+            const profilePhoto = document.getElementById('profile-photo');
+            const photoPlaceholder = document.getElementById('photo-placeholder');
+
+            // CEK APAKAH SUDAH ADA FOTO PERMANEN
+            const savedPhoto = localStorage.getItem('rizal-cv-photo');
+
+            if (savedPhoto) {
+                // ===========================================
+                // MODE PERMANEN - FOTO SUDAH ADA DAN TIDAK BISA DIUBAH
+                // ===========================================
+
+                // Tampilkan foto yang sudah tersimpan
+                profilePhoto.src = savedPhoto;
+                profilePhoto.style.display = 'block';
+                photoPlaceholder.style.display = 'none';
+
+                // Styling permanen - border hijau dengan glow
+                photoContainer.classList.add('permanent');
+                photoContainer.style.border = '4px solid rgba(16, 185, 129, 0.8)';
+                photoContainer.style.boxShadow = '0 0 25px rgba(16, 185, 129, 0.4)';
+                photoContainer.style.cursor = 'default';
+
+                // Indikator permanen
+                photoPlaceholder.innerHTML = '<i class="fas fa-lock"></i><span>Foto Permanen</span>';
+                photoPlaceholder.style.color = 'rgba(255, 255, 255, 0.95)';
+
+                // Hapus input file dari DOM
+                if (photoInput) {
+                    photoInput.remove();
+                }
+
+                // BLOKIR SEMUA INTERAKSI - Tidak ada event listener yang ditambahkan
+                // Keluar dari fungsi, tidak ada kode upload yang dijalankan
+                return;
+
+            } else {
+                // ===========================================
+                // MODE UPLOAD - BELUM ADA FOTO, BISA UPLOAD SEKALI
+                // ===========================================
+
+                // Handle klik untuk upload
+                photoContainer.addEventListener('click', function() {
+                    photoInput.click();
+                });
+
+                // Handle file input change
+                photoInput.addEventListener('change', function(event) {
+                    const file = event.target.files[0];
+
+                    if (file) {
+                        // Validasi tipe file
+                        if (!file.type.startsWith('image/')) {
+                            showNotification('Harap pilih file gambar yang valid.', 'error');
+                            return;
+                        }
+
+                        // Validasi ukuran file (max 5MB)
+                        if (file.size > 5 * 1024 * 1024) {
+                            showNotification('Ukuran file terlalu besar. Maksimal 5MB.', 'error');
+                            return;
+                        }
+
+                        // Baca dan tampilkan gambar
+                        const reader = new FileReader();
+                        reader.onload = function(e) {
+                            const imageData = e.target.result;
+
+                            // SIMPAN KE LOCALSTORAGE PERMANENT
+                            localStorage.setItem('rizal-cv-photo', imageData);
+
+                            // Tampilkan gambar
+                            profilePhoto.src = imageData;
+                            profilePhoto.style.display = 'block';
+                            photoPlaceholder.style.display = 'none';
+
+                            showNotification('Foto berhasil diupload dan disimpan permanen!', 'success');
+
+                            // RELOAD HALAMAN untuk mengaktifkan mode permanen
+                            setTimeout(() => {
+                                location.reload();
+                            }, 1500);
+                        };
+
+                        reader.onerror = function() {
+                            showNotification('Gagal membaca file. Silakan coba lagi.', 'error');
+                        };
+
+                        reader.readAsDataURL(file);
+                    }
+                });
+
+                // Handle drag and drop
+                photoContainer.addEventListener('dragover', function(event) {
+                    event.preventDefault();
+                    photoContainer.style.borderColor = 'rgba(255, 255, 255, 0.8)';
+                    photoContainer.style.transform = 'scale(1.05)';
+                });
+
+                photoContainer.addEventListener('dragleave', function(event) {
+                    event.preventDefault();
+                    photoContainer.style.borderColor = 'rgba(255, 255, 255, 0.3)';
+                    photoContainer.style.transform = 'scale(1)';
+                });
+
+                photoContainer.addEventListener('drop', function(event) {
+                    event.preventDefault();
+                    photoContainer.style.borderColor = 'rgba(255, 255, 255, 0.3)';
+                    photoContainer.style.transform = 'scale(1)';
+
+                    const files = event.dataTransfer.files;
+                    if (files.length > 0) {
+                        const file = files[0];
+                        if (file.type.startsWith('image/')) {
+                            photoInput.files = files;
+                            photoInput.dispatchEvent(new Event('change'));
+                        } else {
+                            showNotification('Harap drop file gambar yang valid.', 'error');
+                        }
+                    }
+                });
+
+                // Context menu untuk hapus (hanya sebelum permanen)
+                photoContainer.addEventListener('contextmenu', function(event) {
+                    event.preventDefault();
+
+                    if (profilePhoto.style.display === 'block') {
+                        if (confirm('Hapus foto profil?')) {
+                            removePhoto();
+                        }
+                    }
+                });
+
+                // Fungsi hapus foto (hanya untuk mode upload)
+                function removePhoto() {
+                    profilePhoto.style.display = 'none';
+                    photoPlaceholder.style.display = 'flex';
+                    localStorage.removeItem('rizal-cv-photo');
+                    photoInput.value = '';
+                    showNotification('Foto profil dihapus.', 'info');
+                }
+            }
+
+            // ===========================================
+            // NOTIFICATION SYSTEM (untuk kedua mode)
+            // ===========================================
+            function showNotification(message, type = 'info') {
+                // Hapus notifikasi yang ada
+                const existingNotification = document.querySelector('.cv-notification');
+                if (existingNotification) {
+                    existingNotification.remove();
+                }
+
+                // Buat elemen notifikasi
+                const notification = document.createElement('div');
+                notification.className = `cv-notification cv-notification-${type}`;
+                notification.textContent = message;
+
+                // Styling notifikasi
+                Object.assign(notification.style, {
+                    position: 'fixed',
+                    top: '20px',
+                    right: '20px',
+                    padding: '15px 25px',
+                    borderRadius: '12px',
+                    color: 'white',
+                    fontWeight: '500',
+                    fontSize: '14px',
+                    zIndex: '1000',
+                    opacity: '0',
+                    transform: 'translateY(-20px)',
+                    transition: 'all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275)',
+                    boxShadow: '0 10px 40px rgba(0, 0, 0, 0.2)',
+                    maxWidth: '350px'
+                });
+
+                // Background gradient berdasarkan tipe
+                switch (type) {
+                    case 'success':
+                        notification.style.background = 'linear-gradient(135deg, #10b981 0%, #059669 100%)';
+                        break;
+                    case 'error':
+                        notification.style.background = 'linear-gradient(135deg, #ef4444 0%, #dc2626 100%)';
+                        break;
+                    case 'warning':
+                        notification.style.background = 'linear-gradient(135deg, #f59e0b 0%, #d97706 100%)';
+                        break;
+                    default:
+                        notification.style.background = 'linear-gradient(135deg, #6b7280 0%, #4b5563 100%)';
+                }
+
+                // Tambahkan ke DOM
+                document.body.appendChild(notification);
+
+                // Animasi masuk
+                setTimeout(() => {
+                    notification.style.opacity = '1';
+                    notification.style.transform = 'translateY(0)';
+                }, 10);
+
+                // Hapus otomatis setelah 3 detik
+                setTimeout(() => {
+                    notification.style.opacity = '0';
+                    notification.style.transform = 'translateY(-20px)';
+                    setTimeout(() => {
+                        if (notification.parentNode) {
+                            notification.parentNode.removeChild(notification);
+                        }
+                    }, 400);
+                }, 3000);
+            }
+        });
+    </script>
+</body>
+</html>
